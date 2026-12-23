@@ -11,7 +11,7 @@ const config: Config = {
     v4: true,
   },
 
-  url: 'https://docs.oktopus.app.br',
+  url: 'https://docs.oktopus-solutions.com',
   baseUrl: '/',
 
   organizationName: 'OktopUSP',
