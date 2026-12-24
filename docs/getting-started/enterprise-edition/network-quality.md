@@ -3,6 +3,7 @@ description: >-
   The tenant-wide view of Quality of Experience: how every CPE is graded, what
   each card, chart and column of the Network Quality page means, and how to use
   it to find the CPEs that need action.
+slug: /getting-started/enterprise-edition/qoe-analysis/network-quality
 ---
 
 # Network Quality

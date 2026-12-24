@@ -3,6 +3,10 @@ description: Comming soon...
 unlisted: true
 ---
 
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+</head>
+
 # RDK-B
 
 <p className="page-description">Comming soon...</p>

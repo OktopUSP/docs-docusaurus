@@ -13,6 +13,7 @@ const config: Config = {
 
   url: 'https://docs.oktopus-solutions.com',
   baseUrl: '/',
+  trailingSlash: false,
 
   organizationName: 'OktopUSP',
   projectName: 'docs',

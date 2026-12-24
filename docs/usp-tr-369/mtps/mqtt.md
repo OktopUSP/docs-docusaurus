@@ -2,6 +2,10 @@
 description: A Lightweight Messaging Protocol for IoT
 ---
 
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+</head>
+
 # MQTT
 
 <p className="page-description">A Lightweight Messaging Protocol for IoT</p>

@@ -69,7 +69,7 @@ function readYamlScalar(yaml, key) {
   return folded.join(' ');
 }
 
-function rewriteFrontmatter(yaml) {
+function rewriteFrontmatter(yaml, meta = {}) {
   const kept = [];
   let skipping = false;
   for (const line of yaml.split('\n')) {
@@ -79,6 +79,7 @@ function rewriteFrontmatter(yaml) {
     if (!skipping && line.trim()) kept.push(line);
   }
   if (readYamlScalar(yaml, 'hidden') === 'true') kept.push('unlisted: true');
+  if (meta.slug) kept.push(`slug: ${meta.slug}`);
   return kept.length ? `---\n${kept.join('\n')}\n---\n\n` : '';
 }
 
@@ -225,11 +226,12 @@ function convertBody(body, {description, cover}) {
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 }
 
-function convertFile(relPath) {
+function convertFile(relPath, meta = {}) {
   const text = fs.readFileSync(path.join(SRC, relPath), 'utf8');
   const {yaml, body} = splitFrontmatter(text);
   const converted =
-    rewriteFrontmatter(yaml) +
+    rewriteFrontmatter(yaml, meta) +
+    (meta.noIndex ? '<head>\n  <meta name="robots" content="noindex, nofollow" />\n</head>\n\n' : '') +
     convertBody(body, {description: readYamlScalar(yaml, 'description'), cover: readYamlScalar(yaml, 'cover')});
   const target = path.join(DOCS_OUT, relPath);
   fs.mkdirSync(path.dirname(target), {recursive: true});
@@ -240,6 +242,37 @@ function isHidden(relPath) {
   const file = path.join(SRC, relPath);
   if (!fs.existsSync(file)) return true;
   return readYamlScalar(splitFrontmatter(fs.readFileSync(file, 'utf8')).yaml, 'hidden') === 'true';
+}
+
+function readFrontmatterFlag(relPath, key) {
+  const file = path.join(SRC, relPath);
+  if (!fs.existsSync(file)) return false;
+  return readYamlScalar(splitFrontmatter(fs.readFileSync(file, 'utf8')).yaml, key) === 'true';
+}
+
+function defaultPath(relPath) {
+  const withoutExt = relPath.replace(/\.md$/, '');
+  if (withoutExt === 'README') return '/';
+  return `/${withoutExt.replace(/\/README$/, '')}`;
+}
+
+// GitBook nests a page's URL under its parent page in SUMMARY.md, even when the
+// file lives elsewhere; noIndex is inherited by every descendant.
+function collectPageMeta(entries, parent = null, meta = new Map()) {
+  for (const entry of entries) {
+    if (entry.type === 'category') {
+      collectPageMeta(entry.items, null, meta);
+      continue;
+    }
+    const url =
+      parent && !/(^|\/)README\.md$/.test(parent.file)
+        ? `${parent.url}/${path.basename(entry.file, '.md')}`
+        : defaultPath(entry.file);
+    const noIndex = Boolean(parent?.noIndex) || readFrontmatterFlag(entry.file, 'noIndex');
+    meta.set(entry.file, {slug: url !== defaultPath(entry.file) ? url : undefined, noIndex});
+    collectPageMeta(entry.children, {file: entry.file, url, noIndex}, meta);
+  }
+  return meta;
 }
 
 function docId(relPath) {
@@ -291,7 +324,7 @@ function parseSummary() {
       })
       .filter(Boolean);
 
-  return toSidebar(root);
+  return {sidebar: toSidebar(root), pageMeta: collectPageMeta(root)};
 }
 
 function listMarkdown(dir, base = '') {
@@ -308,10 +341,10 @@ fs.rmSync(ASSETS_OUT, {recursive: true, force: true});
 fs.mkdirSync(DOCS_OUT, {recursive: true});
 fs.mkdirSync(ASSETS_OUT, {recursive: true});
 
+const {sidebar, pageMeta} = parseSummary();
 const files = listMarkdown(SRC);
-files.forEach(convertFile);
+files.forEach((file) => convertFile(file, pageMeta.get(file)));
 
-const sidebar = parseSummary();
 fs.writeFileSync(
   path.join(ROOT, 'sidebars.ts'),
   `import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
