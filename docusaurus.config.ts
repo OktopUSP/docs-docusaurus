@@ -30,6 +30,8 @@ const config: Config = {
     locales: ['en'],
   },
 
+  plugins: ['./plugins/gitbook-url-redirects.js'],
+
   presets: [
     [
       'classic',
