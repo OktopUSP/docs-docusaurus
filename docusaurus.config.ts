@@ -66,7 +66,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://www.oktopus.app.br/contact',
+          href: 'https://www.oktopus-solutions.com/contact',
           label: 'Contact',
           position: 'right',
         },

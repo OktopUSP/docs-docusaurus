@@ -1,6 +1,6 @@
 # Oktopus Controller Docs (Docusaurus)
 
-Docusaurus port of [docs.oktopus.app.br](https://docs.oktopus.app.br). The content is imported from the GitBook source in [OktopUSP/docs](https://github.com/OktopUSP/docs).
+Source of [docs.oktopus-solutions.com](https://docs.oktopus-solutions.com), built with Docusaurus. All documentation changes are made in this repository.
 
 ## Import content from GitBook
 
