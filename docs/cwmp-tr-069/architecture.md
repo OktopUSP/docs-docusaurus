@@ -15,7 +15,7 @@ Although there are some workarounds for the NAT problem as to use [XMPP](https:/
 
 ## Messages
 
-Here are the main messages you can send to a CPE and to interact with it. All of them are available in the [Oktopus REST API](https://api.oktopus.app.br)> Device > CWMP Native Messages.
+Here are the main messages you can send to a CPE and to interact with it. All of them are available in the [Oktopus REST API](https://api.oktopus-solutions.com)> Device > CWMP Native Messages.
 
 * GetParameterNames
 * GetParameterValues

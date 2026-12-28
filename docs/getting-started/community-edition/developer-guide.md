@@ -362,14 +362,14 @@ When adding features, update:
 * **Main Repository**: [github.com/OktopUSP/oktopus](https://github.com/OktopUSP/oktopus)
 * **Documentation**: [github.com/OktopUSP/docs](https://github.com/OktopUSP/docs)
 * **Community Slack**: Join the [Oktopus Slack](https://join.slack.com/t/oktopustr-369/shared_invite/zt-1znmrbr52-3AXgOlSeQTPQW8_Qhn3C4g)
-* **Rest API Spec**: [Oktopus REST API Documentation](https://api.oktopus.app.br)
+* **Rest API Spec**: [Oktopus REST API Documentation](https://api.oktopus-solutions.com)
 * **USP Specification**: Broadband Forum TR-369
 * **CWMP Specification**: Broadband Forum TR-069
 
 ### Getting Help
 
 * **Community Support**: Available on [Slack](https://join.slack.com/t/oktopustr-369/shared_invite/zt-1znmrbr52-3AXgOlSeQTPQW8_Qhn3C4g)
-* **Enterprise Support**: [support@oktopus.app.br](mailto:support@oktopus.app.br)
+* **Enterprise Support**: [support@oktopus-solutions.com](mailto:support@oktopus-solutions.com)
 * **Issues**: Report bugs on [GitHub Issues](https://github.com/OktopUSP/oktopus/issues)
 
 ### License
