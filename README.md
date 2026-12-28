@@ -2,15 +2,14 @@
 
 Source of [docs.oktopus-solutions.com](https://docs.oktopus-solutions.com), built with Docusaurus. All documentation changes are made in this repository.
 
-## Import content from GitBook
+## History: one-time import from GitBook
 
-```bash
-mkdir -p /tmp/gitbook-src
-git -C ../docs archive origin/main | tar -x -C /tmp/gitbook-src
-npm run import -- /tmp/gitbook-src
-```
+> [!WARNING]
+> **We no longer use GitBook or import from it.** Do not run `npm run import`: it deletes and regenerates `docs/`, `static/img/assets/` and `sidebars.ts` from the old source, overwriting every change made here since the migration. Edit those files directly.
 
-The import regenerates `docs/`, `static/img/assets/` and `sidebars.ts`. It converts GitBook-specific syntax:
+The documentation was originally hosted on GitBook, with its source in [OktopUSP/docs](https://github.com/OktopUSP/docs). It was migrated once with `scripts/import-gitbook.mjs`, which is kept for reference only.
+
+The script converted GitBook-specific syntax as follows, which explains some of the markup in `docs/`:
 
 | GitBook | Docusaurus |
 | --- | --- |
